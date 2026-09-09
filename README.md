@@ -31,6 +31,12 @@ before or after the flag.
 - Mixed case input such as `mcmlxxxvii` is accepted.
 - `--help` prints usage on stdout and exits with status 0.
 
+## Exit codes
+
+- `0` conversion succeeded or help was printed.
+- `1` the value could not be converted.
+- `2` the arguments themselves were malformed.
+
 ## Tests
 
 ```sh
