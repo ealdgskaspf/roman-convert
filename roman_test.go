@@ -35,6 +35,22 @@ func TestToRoman(t *testing.T) {
 	}
 }
 
+func TestRoundTripTable(t *testing.T) {
+	for _, pair := range numeralTable {
+		numeral, err := ToRoman(pair.value)
+		if err != nil {
+			t.Fatalf("ToRoman(%d) returned error: %v", pair.value, err)
+		}
+		got, err := FromRoman(numeral)
+		if err != nil {
+			t.Fatalf("FromRoman(%q) returned error: %v", numeral, err)
+		}
+		if got != pair.value {
+			t.Fatalf("round trip of %d gave %d", pair.value, got)
+		}
+	}
+}
+
 func TestToRomanRange(t *testing.T) {
 	for _, n := range []int{-1, 0, 4000} {
 		if _, err := ToRoman(n); !errors.Is(err, ErrOutOfRange) {
